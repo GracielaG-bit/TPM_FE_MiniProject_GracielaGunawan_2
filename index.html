@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NavyMart - Products</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Spline+Sans:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styling.css">
+</head>
+<body>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-box">N</div>
+        <div>
+          <div class="brand-name">NavyMart</div>
+          <div class="brand-sub">for seller</div>
+        </div>
+      </div>
+
+      <ul class="menu">
+        <li class="active">Products</li>
+        <li>Dashboard</li>
+        <li>Orders</li>
+        <li>Settings</li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <div class="header-row">
+        <div>
+          <p class="small-label">STORE MANAGEMENT</p>
+          <h1 class="page-title">Products</h1>
+          <p class="subtitle">Manage your catalog and keep your inventory up to date.</p>
+        </div>
+        <button id="btnBukaTambah" class="btn-biru">+ Add Product</button>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" id="inputCari" class="search-box" placeholder="Search products...">
+        <span id="jumlahProduk" class="count-text">4 products</span>
+      </div>
+
+      <div id="daftarProduk" class="grid-produk">
+        <div class="card">
+          <span class="badge">Men's Clothing</span>
+          <div class="img-box">No Image</div>
+          <h3 class="judul-produk">Fjallraven - Foldsack No. 1 Backpack, Fits 15 Laptops</h3>
+          <p class="harga-produk">$109.95</p>
+          <p class="desk-produk">Your perfect pack for everyday use and walks in the forest. Stash your laptop (up to 15 inches) in the padded sleeve.</p>
+          <div class="card-footer">
+            <button class="btn-edit" onclick="bukaEdit(this)">✏️ Edit</button>
+            <button class="btn-hapus" onclick="hapusProduk(this)">🗑️</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge">Men's Clothing</span>
+          <div class="img-box">No Image</div>
+          <h3 class="judul-produk">Mens Casual Premium Slim Fit T-Shirts</h3>
+          <p class="harga-produk">$22.30</p>
+          <p class="desk-produk">Slim-fitting style, contrast raglan long sleeve, three-button henley placket, light weight and soft fabric.</p>
+          <div class="card-footer">
+            <button class="btn-edit" onclick="bukaEdit(this)">✏️ Edit</button>
+            <button class="btn-hapus" onclick="hapusProduk(this)">🗑️</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge">Men's Clothing</span>
+          <div class="img-box">No Image</div>
+          <h3 class="judul-produk">Mens Cotton Jacket</h3>
+          <p class="harga-produk">$55.99</p>
+          <p class="desk-produk">Great outerwear jackets for Spring, Autumn, or Winter, suitable for many occasions such as working or hiking.</p>
+          <div class="card-footer">
+            <button class="btn-edit" onclick="bukaEdit(this)">✏️ Edit</button>
+            <button class="btn-hapus" onclick="hapusProduk(this)">🗑️</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="badge">Men's Clothing</span>
+          <div class="img-box">No Image</div>
+          <h3 class="judul-produk">Mens Casual Slim Fit</h3>
+          <p class="harga-produk">$15.99</p>
+          <p class="desk-produk">The color could be slightly different between on the screen and in practice. Please note body builds vary.</p>
+          <div class="card-footer">
+            <button class="btn-edit" onclick="bukaEdit(this)">✏️ Edit</button>
+            <button class="btn-hapus" onclick="hapusProduk(this)">🗑️</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="modalTambah" class="modal">
+    <div class="modal-box">
+      <p class="small-label">NEW INVENTORY</p>
+      <h2 class="modal-title">Add product</h2>
+
+      <form id="formTambah">
+        <label class="label-input">Product name</label>
+        <input type="text" id="tambahNama" placeholder="e.g. Wireless Earbuds" required>
+
+        <div class="row-2">
+          <div>
+            <label class="label-input">Price (USD)</label>
+            <input type="text" id="tambahHarga" placeholder="29.99" required>
+          </div>
+          <div>
+            <label class="label-input">Category</label>
+            <select id="tambahKategori">
+              <option value="electronics">electronics</option>
+              <option value="men's clothing">men's clothing</option>
+              <option value="women's clothing">women's clothing</option>
+              <option value="jewelery">jewelery</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="label-input">Image URL</label>
+        <input type="text" id="tambahGambar" placeholder="https://...">
+
+        <label class="label-input">Description</label>
+        <textarea id="tambahDesk" rows="3" placeholder="Describe this product..." required></textarea>
+
+        <div class="modal-aksi">
+          <button type="button" class="btn-batal" onclick="tutupModal()">Cancel</button>
+          <button type="submit" class="btn-biru">Add product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalEdit" class="modal">
+    <div class="modal-box">
+      <p class="small-label">PRODUCT EDITOR</p>
+      <h2 class="modal-title">Update product</h2>
+
+      <form id="formEdit">
+        <label class="label-input">Product name</label>
+        <input type="text" id="editNama" required>
+
+        <div class="row-2">
+          <div>
+            <label class="label-input">Price (USD)</label>
+            <input type="text" id="editHarga" required>
+          </div>
+          <div>
+            <label class="label-input">Category</label>
+            <select id="editKategori">
+              <option value="electronics">electronics</option>
+              <option value="men's clothing">men's clothing</option>
+              <option value="women's clothing">women's clothing</option>
+              <option value="jewelery">jewelery</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="label-input">Image URL</label>
+        <input type="text" id="editGambar">
+
+        <label class="label-input">Description</label>
+        <textarea id="editDesk" rows="3" required></textarea>
+
+        <div class="modal-aksi">
+          <button type="button" class="btn-batal" onclick="tutupModal()">Cancel</button>
+          <button type="submit" class="btn-biru">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="javascript.js"></script>
+</body>
+</html>
